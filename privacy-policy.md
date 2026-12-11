@@ -1,12 +1,7 @@
----
-layout: default
-title: Privacy Policy
----
-
 # Privacy Policy for Smart Frame 24
 
-**Effective Date:** May 29, 2026
-**Last Updated:** May 29, 2026
+**Effective Date:** December 11, 2026
+**Last Updated:** December 11, 2026
 
 This document is published in two languages.
 
@@ -56,8 +51,9 @@ You can revoke the App's access at any time at <https://myaccount.google.com/per
 
 ### 3.3 Information used for local features
 
-- **Approximate or precise location**, requested only **while the App is in the foreground** and only when you keep the Weather widget enabled. It is sent **directly to Open-Meteo** (`api.open-meteo.com`, `air-quality-api.open-meteo.com`) over HTTPS so the App can fetch the current temperature, weather code, and PM10 air quality. The App does not collect your location while it is in the background and does not store any location history.
+- **Approximate location** (`ACCESS_COARSE_LOCATION` only), requested only **while the App is in the foreground** and only when you keep the Weather widget enabled. The App does not request precise location (`ACCESS_FINE_LOCATION`). It is sent **directly to Open-Meteo** (`api.open-meteo.com`, `air-quality-api.open-meteo.com`) over HTTPS so the App can fetch the current temperature, weather code, and PM10 air quality. The App does not collect your location while it is in the background and does not store any location history.
 - **Audio playback and vibration**, used to play the configured alarm sound and provide a tactile fallback when an alarm fires.
+- **On-device calendars** (`READ_CALENDAR`). When you choose the phone calendar, the App reads events already stored on the device (for example Samsung Calendar) and shows them on screen only. Those events are not sent off the device. The App does not request `WRITE_CALENDAR`.
 
 ### 3.4 Information the App does NOT collect
 
@@ -107,13 +103,14 @@ Below is the list of Android permissions Smart Frame 24 may request and the exac
 | Permission | Purpose |
 | --- | --- |
 | `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO` (Android 13+) / `READ_EXTERNAL_STORAGE` (older) | To display the photos and videos you pick from your device gallery in the slideshow. |
-| `ACCESS_COARSE_LOCATION` / `ACCESS_FINE_LOCATION` | To fetch local weather and air quality. **Foreground only.** Background location is explicitly disabled. |
+| `ACCESS_COARSE_LOCATION` | To fetch local weather and air quality from an approximate location. **Foreground only.** Precise location (`ACCESS_FINE_LOCATION`) and background location are not requested. |
 | `INTERNET`, `ACCESS_NETWORK_STATE` | To call Google APIs (Calendar, Drive), Open-Meteo (weather), RSS feeds (CNN, BBC, Yonhap), and Google Play Billing. |
 | `VIBRATE` | To provide a tactile fallback when an alarm fires. |
 | `WAKE_LOCK` (via `expo-keep-awake`) | To keep the screen on while the digital frame is running, only when you enable the keep-screen-on option. |
 | `POST_NOTIFICATIONS` (Android 13+, optional) | Reserved for future scheduled-alarm reliability. The App currently does not post user-visible notifications. |
+| `READ_CALENDAR` | To read on-device calendar events and show them on the frame. Events stay on the device and are not sent anywhere. `WRITE_CALENDAR` is not requested. |
 
-The App does **not** request the following sensitive permissions: contacts, SMS, call logs, microphone, camera, body sensors, accessibility services, device admin, or background location.
+The App does **not** request the following sensitive permissions: precise location (`ACCESS_FINE_LOCATION`), camera, microphone, biometrics, activity recognition, contacts, SMS, call logs, body sensors, accessibility services, device admin, background location, or write access to shared storage (`WRITE_EXTERNAL_STORAGE`).
 
 ## 8. Data Storage and Security
 
@@ -178,7 +175,7 @@ If you are below the digital-consent age threshold in your jurisdiction (for exa
 
 If you have any questions about this Privacy Policy, the App's data handling, or want to exercise the rights described in section 10, please contact us at:
 
-- **Email:** smartframe24@example.com
+- **Email:** smartframe24.support@gmail.com
 - **Publisher:** Smart Frame 24 (publisher legal name to be inserted before public release)
 - **Address:** (to be inserted before public release)
 
@@ -191,8 +188,8 @@ We aim to respond within 14 days.
 > 이 한국어 번역본은 한국 사용자의 편의를 위해 제공되며, 법적 해석상 차이가
 > 발생하는 경우에는 위 영어 원문(섹션 1 ~ 16)이 우선합니다.
 
-**시행일:** 2026년 5월 29일
-**최종 업데이트:** 2026년 5월 29일
+**시행일:** 2026년 12월 11일
+**최종 업데이트:** 2026년 12월 11일
 
 ### 17.1 서문
 
@@ -255,13 +252,16 @@ OAuth 권한**을 요청합니다.
 
 #### 17.3.3 로컬 기능을 위해 사용되는 정보
 
-- **대략적 또는 정확한 위치 정보**. 날씨 위젯이 켜져 있고 본 앱이 **포그라운
-  드(앱이 화면에 떠 있는 상태)** 일 때만 요청됩니다. 위치 값은 HTTPS 로 곧장
+- **대략적 위치 정보** (`ACCESS_COARSE_LOCATION` 만). 날씨 위젯이 켜져 있고 본 앱이 **포그라운
+  드(앱이 화면에 떠 있는 상태)** 일 때만 요청됩니다. 정확한 위치(`ACCESS_FINE_LOCATION`)는 요청하지 않습니다. 위치 값은 HTTPS 로 곧장
   Open-Meteo (`api.open-meteo.com`, `air-quality-api.open-meteo.com`) 에 전송
   되어 현재 기온·날씨 코드·PM10 공기질을 받아오는 데에만 사용됩니다. 백그라운
   드에서는 위치를 수집하지 않으며, 위치 이력도 보관하지 않습니다.
 - **오디오 재생 및 진동**. 사용자가 설정한 알람음을 재생하고, 알람 발동 시
   진동 보조를 제공하기 위해 사용됩니다.
+- **기기 캘린더 일정** (`READ_CALENDAR`). 일정 출처를 휴대폰 캘린더로 두면
+  삼성 캘린더 등 기기에 이미 있는 일정을 읽어 화면에만 표시합니다. 기기
+  밖으로 전송하지 않습니다. `WRITE_CALENDAR` 는 요청하지 않습니다.
 
 #### 17.3.4 본 앱이 수집하지 않는 정보
 
@@ -332,14 +332,17 @@ OAuth 권한**을 요청합니다.
 | 권한 | 사용 목적 |
 | --- | --- |
 | `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO` (Android 13+) / `READ_EXTERNAL_STORAGE` (이전 버전) | 사용자가 직접 고른 사진·동영상을 슬라이드에 표시 |
-| `ACCESS_COARSE_LOCATION` / `ACCESS_FINE_LOCATION` | 현재 위치의 날씨·공기질을 가져오기 위해. **포그라운드에서만 사용**, 백그라운드 위치는 명시적으로 비활성화 |
+| `ACCESS_COARSE_LOCATION` | 대략적 위치로 날씨·공기질을 가져오기 위해. **포그라운드에서만 사용**. 정확한 위치(`ACCESS_FINE_LOCATION`)와 백그라운드 위치는 요청하지 않음 |
 | `INTERNET`, `ACCESS_NETWORK_STATE` | Google API (캘린더, Drive), Open-Meteo (날씨), RSS 피드 (CNN, BBC, 연합뉴스), Google Play 결제 호출 |
 | `VIBRATE` | 알람 발동 시 진동 보조 제공 |
 | `WAKE_LOCK` (`expo-keep-awake` 경유) | 화면 꺼짐 방지 옵션을 사용자가 켰을 때만 화면을 켠 상태로 유지 |
 | `POST_NOTIFICATIONS` (Android 13+, 선택) | 향후 예약 알람 안정성을 위해 예약된 권한. 현재는 사용자에게 보이는 알림을 게시하지 않음 |
+| `READ_CALENDAR` | 기기 캘린더 일정을 읽어 화면에만 표시. 기기 밖으로 전송하지 않음. `WRITE_CALENDAR` 는 요청하지 않음 |
 
-본 앱은 다음의 민감 권한을 **요청하지 않습니다**: 연락처, 문자, 통화 기록,
-마이크, 카메라, 신체 센서, 접근성 서비스, 디바이스 관리자, 백그라운드 위치.
+본 앱은 다음의 민감 권한을 **요청하지 않습니다**: 정확한 위치(`ACCESS_FINE_LOCATION`),
+카메라, 마이크, 생체 인증, 활동 인식(걸음 수), 연락처, 문자, 통화 기록,
+신체 센서, 접근성 서비스, 디바이스 관리자, 백그라운드 위치, 공유 저장소 쓰기
+(`WRITE_EXTERNAL_STORAGE`).
 
 ### 17.8 데이터 저장 및 보안
 
@@ -438,7 +441,7 @@ CCPA 에 따른 추가 권리를 가질 수 있습니다. 그 경우에도 위�
 본 개인정보처리방침, 본 앱의 데이터 처리, 또는 17.10 항에 안내된 권리의 행사
 에 관한 문의는 다음 주소로 보내주시면 됩니다.
 
-- **이메일:** smartframe24@example.com
+- **이메일:** smartframe24.support@gmail.com
 - **발행자:** Smart Frame 24 (출시 직전에 발행자 법적 명칭으로 갱신 예정)
 - **주소:** (출시 직전에 추가 예정)
 

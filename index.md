@@ -21,11 +21,7 @@ listing.
 
 Questions about the app or this Privacy Policy:
 
-- **Email:** smartframe24@example.com
-
-> The contact email above is a placeholder while the app is in pre-release
-> review and will be replaced with the production support address before
-> the public launch.
+- **Email:** smartframe24.support@gmail.com
 
 ## 한국어 안내
 
