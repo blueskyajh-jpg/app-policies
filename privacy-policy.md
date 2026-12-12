@@ -53,7 +53,7 @@ You can revoke the App's access at any time at <https://myaccount.google.com/per
 
 - **Approximate location** (`ACCESS_COARSE_LOCATION` only), requested only **while the App is in the foreground** and only when you keep the Weather widget enabled. The App does not request precise location (`ACCESS_FINE_LOCATION`). It is sent **directly to Open-Meteo** (`api.open-meteo.com`, `air-quality-api.open-meteo.com`) over HTTPS so the App can fetch the current temperature, weather code, and PM10 air quality. The App does not collect your location while it is in the background and does not store any location history.
 - **Audio playback and vibration**, used to play the configured alarm sound and provide a tactile fallback when an alarm fires.
-- **On-device calendars** (`READ_CALENDAR`). When you choose the phone calendar, the App reads events already stored on the device (for example Samsung Calendar) and shows them on screen only. Those events are not sent off the device. The App does not request `WRITE_CALENDAR`.
+- **On-device calendars** (`READ_CALENDAR` and `WRITE_CALENDAR`). When phone calendars are shown, the App reads events already stored on the device (for example Samsung Calendar) and shows them on screen only. Those events are not sent off the device. Android's calendar provider grants read and write together, so the permission dialog includes `WRITE_CALENDAR`. The App does not create, edit, or delete calendar events.
 
 ### 3.4 Information the App does NOT collect
 
@@ -108,7 +108,7 @@ Below is the list of Android permissions Smart Frame 24 may request and the exac
 | `VIBRATE` | To provide a tactile fallback when an alarm fires. |
 | `WAKE_LOCK` (via `expo-keep-awake`) | To keep the screen on while the digital frame is running, only when you enable the keep-screen-on option. |
 | `POST_NOTIFICATIONS` (Android 13+, optional) | Reserved for future scheduled-alarm reliability. The App currently does not post user-visible notifications. |
-| `READ_CALENDAR` | To read on-device calendar events and show them on the frame. Events stay on the device and are not sent anywhere. `WRITE_CALENDAR` is not requested. |
+| `READ_CALENDAR`, `WRITE_CALENDAR` | To read on-device calendar events and show them on the frame. Events stay on the device and are not sent anywhere. `WRITE_CALENDAR` is included because Android grants calendar read and write together. The App does not create, edit, or delete events. |
 
 The App does **not** request the following sensitive permissions: precise location (`ACCESS_FINE_LOCATION`), camera, microphone, biometrics, activity recognition, contacts, SMS, call logs, body sensors, accessibility services, device admin, background location, or write access to shared storage (`WRITE_EXTERNAL_STORAGE`).
 
@@ -259,9 +259,11 @@ OAuth 권한**을 요청합니다.
   드에서는 위치를 수집하지 않으며, 위치 이력도 보관하지 않습니다.
 - **오디오 재생 및 진동**. 사용자가 설정한 알람음을 재생하고, 알람 발동 시
   진동 보조를 제공하기 위해 사용됩니다.
-- **기기 캘린더 일정** (`READ_CALENDAR`). 일정 출처를 휴대폰 캘린더로 두면
-  삼성 캘린더 등 기기에 이미 있는 일정을 읽어 화면에만 표시합니다. 기기
-  밖으로 전송하지 않습니다. `WRITE_CALENDAR` 는 요청하지 않습니다.
+- **기기 캘린더 일정** (`READ_CALENDAR`, `WRITE_CALENDAR`). 휴대폰 캘린더를
+  표시하면 삼성 캘린더 등 기기에 이미 있는 일정을 읽어 화면에만 표시합니다.
+  기기 밖으로 전송하지 않습니다. 안드로이드는 캘린더 읽기와 쓰기를 함께
+  부여하므로 권한 창에 `WRITE_CALENDAR` 가 포함됩니다. 본 앱은 일정을
+  만들거나 수정하거나 삭제하지 않습니다.
 
 #### 17.3.4 본 앱이 수집하지 않는 정보
 
@@ -337,7 +339,7 @@ OAuth 권한**을 요청합니다.
 | `VIBRATE` | 알람 발동 시 진동 보조 제공 |
 | `WAKE_LOCK` (`expo-keep-awake` 경유) | 화면 꺼짐 방지 옵션을 사용자가 켰을 때만 화면을 켠 상태로 유지 |
 | `POST_NOTIFICATIONS` (Android 13+, 선택) | 향후 예약 알람 안정성을 위해 예약된 권한. 현재는 사용자에게 보이는 알림을 게시하지 않음 |
-| `READ_CALENDAR` | 기기 캘린더 일정을 읽어 화면에만 표시. 기기 밖으로 전송하지 않음. `WRITE_CALENDAR` 는 요청하지 않음 |
+| `READ_CALENDAR`, `WRITE_CALENDAR` | 기기 캘린더 일정을 읽어 화면에만 표시. 기기 밖으로 전송하지 않음. 안드로이드는 읽기와 쓰기를 함께 부여함. 본 앱은 일정을 만들거나 수정하거나 삭제하지 않음 |
 
 본 앱은 다음의 민감 권한을 **요청하지 않습니다**: 정확한 위치(`ACCESS_FINE_LOCATION`),
 카메라, 마이크, 생체 인증, 활동 인식(걸음 수), 연락처, 문자, 통화 기록,
